@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECRET HOUSE</title>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body style="background:#0b0018;color:#fff;font-family:system-ui;padding:20px;text-align:center">
+<h1>SECRET HOUSE - La Voix</h1>
+<p>La Voix controle tout. 8 a 12 joueurs.</p>
+<input id="pseudo" placeholder="Ton pseudo" style="padding:12px;width:90%"><br><br>
+<input id="salle" placeholder="Code salle HOUSE-XXXX" style="padding:12px;width:90%"><br><br>
+<button onclick="join()" style="padding:15px;width:90%;background:#ff006e;color:#fff;border:none;border-radius:12px;font-size:18px">ENTRER DANS LA MAISON</button><br><br>
+<input id="patron" placeholder="Code patron PATRON-XXXX" style="padding:12px;width:90%"><br><br>
+<button onclick="patron()" style="padding:15px;width:90%;background:#ffcc00;border:none;border-radius:12px;font-size:18px">ENTRER COMME PATRON</button>
+<div id="msg"></div>
+<div id="joueurs"></div>
+<div id="voix" style="margin-top:20px;background:#2b1a00;padding:15px;border-radius:15px"></div>
+<script>
+const socket=io();
+function join(){socket.emit('rejoindre-joueur',{pseudo:document.getElementById('pseudo').value,codeSalle:document.getElementById('salle').value.toUpperCase()},r=>{document.getElementById('msg').innerText=r.error||'Tu es dans la Maison !';});}
+function patron(){socket.emit('rejoindre-patron',{codePatron:document.getElementById('patron').value.toUpperCase()},r=>{document.getElementById('msg').innerText=r.error||'Bienvenue Patron ! Salle: '+r.codeSalle;});}
+socket.on('joueurs-update',l=>{document.getElementById('joueurs').innerHTML=l.map(j=>j.pseudo+' - '+j.coins+' coins').join('<br>');});
+socket.on('voix',d=>{document.getElementById('voix').innerText='LA VOIX: '+d.texte;});
+socket.on('nouvelle-mission',m=>{document.getElementById('voix').innerText='MISSION: '+m.titre+' - '+m.description;});
+</script>
+</body></html>
