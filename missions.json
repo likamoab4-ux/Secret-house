@@ -1,1 +1,482 @@
-[{"description":"Fais un compliment sincere a un joueur sans rire","id":1,"reward":50,"title":"Compliment surprise"},{"description":"Reste 2 minutes sans parler dans le salon","id":2,"reward":60,"title":"Silence radio"},{"description":"Convaincs un joueur de te donner son indice","id":3,"reward":80,"title":"Negociateur"},{"description":"Raconte une anecdote embarrassante","id":4,"reward":70,"title":"Anecdote honteuse"},{"description":"Danse 30 secondes devant tout le monde","id":5,"reward":60,"title":"Danse de la Maison"},{"description":"Fais croire que tu as vu un indice","id":6,"reward":70,"title":"Faux indice"},{"description":"Fais un compliment a La Voix","id":7,"reward":40,"title":"Flatte La Voix"},{"description":"Devine le secret d'un joueur","id":8,"reward":100,"title":"Detective"},{"description":"Organise un faux vote","id":9,"reward":80,"title":"Faux vote"},{"description":"Chuchote un secret a un joueur","id":10,"reward":60,"title":"Chuchotement"}]
+[
+  {
+    "id": 1,
+    "title": "Compliment surprise",
+    "description": "Fais un compliment sincere a un joueur sans rire",
+    "reward": 50
+  },
+  {
+    "id": 2,
+    "title": "Silence radio",
+    "description": "Reste 2 minutes sans parler dans le salon",
+    "reward": 60
+  },
+  {
+    "id": 3,
+    "title": "Negociateur",
+    "description": "Convaincs un joueur de te donner son indice",
+    "reward": 80
+  },
+  {
+    "id": 4,
+    "title": "Anecdote honteuse",
+    "description": "Raconte une anecdote embarrassante",
+    "reward": 70
+  },
+  {
+    "id": 5,
+    "title": "Danse de la Maison",
+    "description": "Danse 30 secondes devant tout le monde",
+    "reward": 60
+  },
+  {
+    "id": 6,
+    "title": "Faux indice",
+    "description": "Fais croire que tu as vu un indice",
+    "reward": 70
+  },
+  {
+    "id": 7,
+    "title": "Flatte La Voix",
+    "description": "Fais un compliment a La Voix",
+    "reward": 40
+  },
+  {
+    "id": 8,
+    "title": "Detective",
+    "description": "Devine le secret d'un joueur",
+    "reward": 100
+  },
+  {
+    "id": 9,
+    "title": "Faux vote",
+    "description": "Organise un faux vote",
+    "reward": 80
+  },
+  {
+    "id": 10,
+    "title": "Chuchotement",
+    "description": "Chuchote un secret a un joueur",
+    "reward": 60
+  },
+  {
+    "id": 11,
+    "title": "Imitation",
+    "description": "Imite la voix d'un autre joueur pendant 1 minute",
+    "reward": 60
+  },
+  {
+    "id": 12,
+    "title": "Secret partage",
+    "description": "Raconte un petit secret vrai sur toi",
+    "reward": 70
+  },
+  {
+    "id": 13,
+    "title": "Defenseur",
+    "description": "Defends un joueur que tout le monde accuse",
+    "reward": 70
+  },
+  {
+    "id": 14,
+    "title": "Accusateur",
+    "description": "Accuse un joueur d'avoir un secret, avec des preuves inventees",
+    "reward": 80
+  },
+  {
+    "id": 15,
+    "title": "Poete",
+    "description": "Fais un petit poeme sur la Maison",
+    "reward": 60
+  },
+  {
+    "id": 16,
+    "title": "Chanteur",
+    "description": "Chante le refrain d'une chanson que La Voix choisit",
+    "reward": 60
+  },
+  {
+    "id": 17,
+    "title": "Mime",
+    "description": "Fais deviner un animal en mime, sans parler",
+    "reward": 60
+  },
+  {
+    "id": 18,
+    "title": "Devinette",
+    "description": "Pose une devinette a toute la Maison, le premier qui trouve gagne",
+    "reward": 50
+  },
+  {
+    "id": 19,
+    "title": "Sourire force",
+    "description": "Garde le sourire pendant 3 minutes meme si on te taquine",
+    "reward": 50
+  },
+  {
+    "id": 20,
+    "title": "Compliment inverse",
+    "description": "Fais un compliment a la personne que tu aimes le moins dans la Maison",
+    "reward": 80
+  },
+  {
+    "id": 21,
+    "title": "Espion",
+    "description": "Ecoute une conversation sans te faire remarquer et resume-la",
+    "reward": 80
+  },
+  {
+    "id": 22,
+    "title": "Alliance secrete",
+    "description": "Propose une alliance secrete a un joueur dans le chat",
+    "reward": 70
+  },
+  {
+    "id": 23,
+    "title": "Trahison",
+    "description": "Trahis ton allie pour gagner des coins, mais assume-le",
+    "reward": 90
+  },
+  {
+    "id": 24,
+    "title": "Menteur",
+    "description": "Raconte 3 choses sur toi, 1 est fausse, les autres doivent deviner",
+    "reward": 70
+  },
+  {
+    "id": 25,
+    "title": "Verite",
+    "description": "Reponds honnetement a une question genante posee par un joueur",
+    "reward": 70
+  },
+  {
+    "id": 26,
+    "title": "Double jeu",
+    "description": "Fais croire a 2 joueurs que tu es leur allie",
+    "reward": 90
+  },
+  {
+    "id": 27,
+    "title": "Protecteur",
+    "description": "Protege le secret d'un joueur, meme si on te met la pression",
+    "reward": 80
+  },
+  {
+    "id": 28,
+    "title": "Enqueteur",
+    "description": "Pose 5 questions a un joueur pour deviner son secret",
+    "reward": 80
+  },
+  {
+    "id": 29,
+    "title": "Silence d'or",
+    "description": "Ne reponds que par oui ou non pendant 2 minutes",
+    "reward": 60
+  },
+  {
+    "id": 30,
+    "title": "Roi du salon",
+    "description": "Organise un jeu dans le salon et fais jouer tout le monde",
+    "reward": 70
+  },
+  {
+    "id": 31,
+    "title": "Cauchemar",
+    "description": "Raconte ton pire cauchemar",
+    "reward": 60
+  },
+  {
+    "id": 32,
+    "title": "Reve",
+    "description": "Raconte ton plus grand reve",
+    "reward": 50
+  },
+  {
+    "id": 33,
+    "title": "Talent cache",
+    "description": "Montre un talent que personne ne connait",
+    "reward": 80
+  },
+  {
+    "id": 34,
+    "title": "Photo mentale",
+    "description": "Decris la chambre de ton reve en details",
+    "reward": 50
+  },
+  {
+    "id": 35,
+    "title": "Histoire inventee",
+    "description": "Invente une histoire ou tu es un heros",
+    "reward": 60
+  },
+  {
+    "id": 36,
+    "title": "Fou rire",
+    "description": "Fais rire au moins 3 joueurs en 1 minute",
+    "reward": 70
+  },
+  {
+    "id": 37,
+    "title": "Serieux",
+    "description": "Reste tres serieux pendant 2 minutes, sans rire",
+    "reward": 60
+  },
+  {
+    "id": 38,
+    "title": "Journaliste",
+    "description": "Interviewe un joueur comme a la tele",
+    "reward": 60
+  },
+  {
+    "id": 39,
+    "title": "Acteur",
+    "description": "Joue une scene de jalousie comme au cinema",
+    "reward": 70
+  },
+  {
+    "id": 40,
+    "title": "Pardon",
+    "description": "Demande pardon a un joueur pour quelque chose, meme invente",
+    "reward": 60
+  },
+  {
+    "id": 41,
+    "title": "Merci",
+    "description": "Remercie un joueur pour quelque chose de gentil",
+    "reward": 40
+  },
+  {
+    "id": 42,
+    "title": "Cadeau",
+    "description": "Offre 20 de tes coins a un joueur de ton choix",
+    "reward": 50
+  },
+  {
+    "id": 43,
+    "title": "Voleur",
+    "description": "Vole 10 coins a un joueur en le convaincant, avec l'accord de La Voix",
+    "reward": 70
+  },
+  {
+    "id": 44,
+    "title": "Banquier",
+    "description": "Prete 30 coins a un joueur et demande un remboursement avec interet",
+    "reward": 70
+  },
+  {
+    "id": 45,
+    "title": "Pari",
+    "description": "Parie 20 coins sur qui sera elimine en premier",
+    "reward": 80
+  },
+  {
+    "id": 46,
+    "title": "Vote secret",
+    "description": "Organise un vote secret dans le chat pour eliminer quelqu'un",
+    "reward": 80
+  },
+  {
+    "id": 47,
+    "title": "Defense",
+    "description": "Defends-toi pendant 1 minute face a une accusation",
+    "reward": 70
+  },
+  {
+    "id": 48,
+    "title": "Juge",
+    "description": "Tu es le juge : decide qui a menti dans la Maison",
+    "reward": 80
+  },
+  {
+    "id": 49,
+    "title": "Avocat",
+    "description": "Defends un joueur accuse, meme s'il est coupable",
+    "reward": 80
+  },
+  {
+    "id": 50,
+    "title": "Fantome",
+    "description": "Fais comme si tu etais invisible pendant 2 minutes, parle tres bas",
+    "reward": 60
+  },
+  {
+    "id": 51,
+    "title": "Robot",
+    "description": "Parle comme un robot pendant 1 minute",
+    "reward": 50
+  },
+  {
+    "id": 52,
+    "title": "Bebe",
+    "description": "Parle comme un bebe pendant 30 secondes",
+    "reward": 50
+  },
+  {
+    "id": 53,
+    "title": "Vieille voix",
+    "description": "Parle comme un vieux pendant 1 minute",
+    "reward": 50
+  },
+  {
+    "id": 54,
+    "title": "Chuchoteur",
+    "description": "Dis un secret a voix basse a tout le monde, un par un",
+    "reward": 70
+  },
+  {
+    "id": 55,
+    "title": "Crieur",
+    "description": "Crie le nom de ton joueur prefere dans la Maison",
+    "reward": 40
+  },
+  {
+    "id": 56,
+    "title": "Danse lente",
+    "description": "Danse lentement comme dans un film romantique",
+    "reward": 60
+  },
+  {
+    "id": 57,
+    "title": "Danse folle",
+    "description": "Danse comme un fou pendant 20 secondes",
+    "reward": 60
+  },
+  {
+    "id": 58,
+    "title": "Chanson inventee",
+    "description": "Invente une chanson sur La Voix et chante-la",
+    "reward": 80
+  },
+  {
+    "id": 59,
+    "title": "Slogan",
+    "description": "Invente un slogan pour la Maison",
+    "reward": 50
+  },
+  {
+    "id": 60,
+    "title": "Logo",
+    "description": "Decris le logo ideal pour Secret House",
+    "reward": 50
+  },
+  {
+    "id": 61,
+    "title": "Regle",
+    "description": "Invente une nouvelle regle pour la Maison",
+    "reward": 60
+  },
+  {
+    "id": 62,
+    "title": "Mission inverse",
+    "description": "Donne une mission a un autre joueur, La Voix valide",
+    "reward": 70
+  },
+  {
+    "id": 63,
+    "title": "Cache-cache",
+    "description": "Cache un objet chez toi et fais-le deviner",
+    "reward": 60
+  },
+  {
+    "id": 64,
+    "title": "Devine le plat",
+    "description": "Decris ton plat prefere sans dire son nom, les autres devinent",
+    "reward": 50
+  },
+  {
+    "id": 65,
+    "title": "Devine la ville",
+    "description": "Decris ta ville sans dire son nom",
+    "reward": 50
+  },
+  {
+    "id": 66,
+    "title": "Souvenir",
+    "description": "Raconte ton meilleur souvenir d'enfance",
+    "reward": 60
+  },
+  {
+    "id": 67,
+    "title": "Peur",
+    "description": "Raconte ta plus grande peur",
+    "reward": 70
+  },
+  {
+    "id": 68,
+    "title": "Honte",
+    "description": "Raconte ta plus grande honte, sans mentir",
+    "reward": 80
+  },
+  {
+    "id": 69,
+    "title": "Fierte",
+    "description": "Raconte ce dont tu es le plus fier",
+    "reward": 60
+  },
+  {
+    "id": 70,
+    "title": "Amour",
+    "description": "Raconte ton premier amour, sans donner de nom",
+    "reward": 70
+  },
+  {
+    "id": 71,
+    "title": "Amitie",
+    "description": "Dis pourquoi ton meilleur ami est special",
+    "reward": 60
+  },
+  {
+    "id": 72,
+    "title": "Famille",
+    "description": "Raconte un moment drole en famille",
+    "reward": 60
+  },
+  {
+    "id": 73,
+    "title": "Ecole",
+    "description": "Raconte ta pire betise a l'ecole",
+    "reward": 70
+  },
+  {
+    "id": 74,
+    "title": "Travail",
+    "description": "Raconte ton pire jour au travail ou a l'ecole",
+    "reward": 60
+  },
+  {
+    "id": 75,
+    "title": "Voyage",
+    "description": "Raconte ton plus beau voyage",
+    "reward": 60
+  },
+  {
+    "id": 76,
+    "title": "Super pouvoir",
+    "description": "Si tu avais un super pouvoir, lequel et pourquoi",
+    "reward": 60
+  },
+  {
+    "id": 77,
+    "title": "Ile deserte",
+    "description": "Tu pars sur une ile deserte, tu emmenes qui de la Maison et pourquoi",
+    "reward": 70
+  },
+  {
+    "id": 78,
+    "title": "Million",
+    "description": "Si tu gagnes 1 million, que fais-tu en premier",
+    "reward": 60
+  },
+  {
+    "id": 79,
+    "title": "Finale",
+    "description": "Convaincs tout le monde que tu dois gagner la finale",
+    "reward": 90
+  },
+  {
+    "id": 80,
+    "title": "Dernier secret",
+    "description": "Revele un indice sur ton secret, sans le dire entierement",
+    "reward": 100
+  }
+]
