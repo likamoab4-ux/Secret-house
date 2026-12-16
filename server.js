@@ -1,13 +1,13 @@
 // SECRET HOUSE - VRAI SERVEUR
-const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
+const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
-const app = 【entity-express¦canonical_name=express】();
+const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
-app.use(【entity-express¦canonical_name=express】.static('.'));
+app.use(express.static('.'));
 app.get('/', (req,res)=>res.sendFile(__dirname + '/Index.html'));
-app.use(【entity-express¦canonical_name=express】.json());
+app.use(express.json());
 const MAITRE = 'LAKA-MAITRE-2026';
 const rooms = {};
 const patrons = {};
@@ -101,4 +101,61 @@ io.on('connection', (socket)=>{
     const j = room.joueurs.find(x=>x.pseudo===data.pseudo);
     if(j){ j.coins+=20; j.xp+=10; }
     io.to(data.codeSalle).emit('joueurs-update', room.joueurs);
-    io.to(data.codeSalle).emit('voix', {
+    io.to(data.codeSalle).emit('voix', {texte:'La Voix : '+data.pseudo+' a reussi sa mission. +20 coins.'});
+    distribuerMission(data.codeSalle);
+  });
+  socket.on('mission-ratee', (data)=>{
+    const room = rooms[data.codeSalle]; if(!room) return;
+    const j = room.joueurs.find(x=>x.pseudo===data.pseudo);
+    if(j){ j.coins=Math.max(0,j.coins-20); }
+    io.to(data.codeSalle).emit('joueurs-update', room.joueurs);
+    io.to(data.codeSalle).emit('voix', {texte:'La Voix : '+data.pseudo+' a rate sa mission. -20 coins.'});
+  });
+  socket.on('voter-elimination', (data)=>{
+    const room = rooms[data.codeSalle]; if(!room) return;
+    room.votes[data.votant]=data.cible;
+    io.to(data.codeSalle).emit('voix', {texte:'Vote recu pour eliminer '+data.cible+'.'});
+    const nbVotes = Object.keys(room.votes).length;
+    const vivants = room.joueurs.filter(j=>j.enVie).length;
+    if(nbVotes >= vivants && vivants>0){
+      let counts={}; for(const v in room.votes){ counts[room.votes[v]]=(counts[room.votes[v]]||0)+1; }
+      let max=0, elimine='';
+      for(const c in counts){ if(counts[c]>max){ max=counts[c]; elimine=c; } }
+      const j = room.joueurs.find(x=>x.pseudo===elimine);
+      if(j) j.enVie=false;
+      io.to(data.codeSalle).emit('joueur-elimine', {pseudo:elimine});
+      io.to(data.codeSalle).emit('voix', {texte:'La Voix a decide : '+elimine+' est ELIMINE !'});
+      room.votes={};
+      io.to(data.codeSalle).emit('joueurs-update', room.joueurs);
+    }
+  });
+  socket.on('acheter-coins', (data)=>{
+    const room = rooms[data.codeSalle]; if(!room) return;
+    room.gains.euros += data.euros;
+    room.gains.achats.push({pseudo:data.pseudo, pack:data.pack, euros:data.euros, date:new Date()});
+    io.to(data.codeSalle).emit('patron-gains', room.gains);
+  });
+  socket.on('video-regardee', (data)=>{
+    const room = rooms[data.codeSalle]; if(!room) return;
+    room.gains.videos += 1; room.gains.euros += 0.02;
+    const j = room.joueurs.find(x=>x.pseudo===data.pseudo);
+    if(j){ j.videos+=1; j.coins+=20; }
+    io.to(data.codeSalle).emit('patron-gains', room.gains);
+    io.to(data.codeSalle).emit('joueurs-update', room.joueurs);
+  });
+  socket.on('patron-action', (data)=>{
+    const p = patrons[data.codePatron]; if(!p) return;
+    const room = rooms[p.codeSalle]; if(!room) return;
+    if(data.action==='bannir'){ room.joueurs = room.joueurs.filter(j=>j.pseudo!==data.pseudo); io.to(p.codeSalle).emit('joueurs-update', room.joueurs); io.to(p.codeSalle).emit('voix',{texte:'Le Patron a banni '+data.pseudo}); }
+    if(data.action==='pause'){ room.etat='pause'; io.to(p.codeSalle).emit('voix',{texte:'La Voix met le jeu en pause sur ordre du Patron.'}); }
+    if(data.action==='reprendre'){ room.etat='en-cours'; distribuerMission(p.codeSalle); }
+  });
+  socket.on('disconnect', ()=>{
+    for(const code in rooms){
+      rooms[code].joueurs = rooms[code].joueurs.filter(j=>j.id!==socket.id);
+      io.to(code).emit('joueurs-update', rooms[code].joueurs);
+    }
+  });
+});
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, ()=> console.log('SECRET HOUSE serveur sur port '+PORT));
