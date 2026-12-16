@@ -172,7 +172,7 @@ function afficherJoueurs(j){
 }
 function afficherGains(g){ document.getElementById('gains').textContent=(g.euros||0).toFixed(2)+' € - '+(g.videos||0)+' vidéos'; }
 function video(){ socket.emit('video-regardee',{codeSalle:maSalle,pseudo:monPseudo}); alert('Vidéo vue ! +20 coins'); }
-function acheter(){ socket.emit('acheter-coins',{codeSalle:maSalle,pseudo:monPseudo,pack:'Pack 500',euros:4.99}); alert('Achat simulé : 4.99 €'); }
+function acheter(){ window.open('https://secret-house.onrender.com/Secret House Paiements.html','_blank'); }
 function actionPatron(a){ socket.emit('patron-action',{codePatron:monCodePatron,action:a}); }
 function bannir(){ const p=document.getElementById('bannirPseudo').value.trim(); if(!p) return alert('Mets le pseudo'); socket.emit('patron-action',{codePatron:monCodePatron,action:'bannir',pseudo:p}); }
 function voter(){ const c=document.getElementById('voteCible').value.trim(); if(!c) return alert('Mets le pseudo à éliminer'); socket.emit('voter-elimination',{codeSalle:maSalle,votant:monPseudo,cible:c}); document.getElementById('voteInfo').textContent='Vote envoyé pour '+c+'. En attente des autres.'; }
