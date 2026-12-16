@@ -214,5 +214,5 @@ socket.on('voice-signal', async d=>{
   if(d.signal.type==='offer' && d.signal.to===socket.id){ const pc=await creerPeer(from,false); await pc.setRemoteDescription(new RTCSessionDescription(d.signal.offer)); const ans=await pc.createAnswer(); await pc.setLocalDescription(ans); socket.emit('voice-signal',{signal:{type:'answer',answer:ans,to:from}}); }
   if(d.signal.type==='answer' && d.signal.to===socket.id){ const pc=peers[from]; if(pc) await pc.setRemoteDescription(new RTCSessionDescription(d.signal.answer)); }
   if(d.signal.type==='candidate' && d.signal.to===socket.id){ const pc=peers[from]; if(pc && d.signal.candidate) try{await pc.addIceCandidate(new RTCIceCandidate(d.signal.candidate));}catch(e){} }
-});
+});const stripe = Stripe('pk_test_51UmzqT5vllDCw2R1JADQjFwTmSxliFboNCf8OYgAVAYFjUvGfqIyPYkj6XK0e6j6J5iL8UiCG7fKeibTvSg58wPD00FWGJVeB5');
 </script></body></html>
