@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="SECRET HOUSE - La Voix | Entre dans la Maison !">
+<meta property="og:description" content="8 a 12 joueurs. Un secret chacun. La Voix te regarde. 80 missions, votes, eliminations. Entre, joue, gagne !">
+<meta property="og:image" content="https://secret-house.onrender.com/logo.png">
+<meta property="og:url" content="https://secret-house.onrender.com">
+<meta property="og:type" content="website">
+<title>SECRET HOUSE - La Voix</title>
+<script src="/socket.io/socket.io.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#0f0026;color:#fff;font-family:Arial,sans-serif}
+.hidden{display:none!important}
+.topbar{background:linear-gradient(90deg,#ff1e7a,#7a00ff);padding:14px;text-align:center;font-weight:900;font-size:22px;letter-spacing:1px;position:sticky;top:0;z-index:10}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-size:42px;line-height:1;margin:6px 0;text-shadow:0 4px 20px rgba(255,30,122,.6)}
+.hero p{opacity:.9;font-size:16px;line-height:1.4}
+.card{background:#fff;color:#111;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 8px;font-size:20px}
+.small{font-size:13px;opacity:.75;line-height:1.4}
+input{width:100%;padding:16px;border-radius:14px;border:2px solid #eee;margin:10px 0;font-size:17px;background:#f7f7ff}
+button{width:100%;border:0;border-radius:16px;padding:18px;font-size:19px;font-weight:900;margin:8px 0;cursor:pointer}
+.green{background:#00e676;color:#000}.pink{background:#ff1e7a;color:#fff}.yellow{background:#ffcc00;color:#1a00ff}.blue{background:#00aaff;color:#fff}.dark{background:#111;color:#fff}
+.pill{display:inline-block;background:#ffcc00;color:#111;border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px}
+.voix{background:#2a0055;color:#fff;border-radius:16px;padding:16px;font-size:18px;line-height:1.4;min-height:70px;border:2px solid #ff1e7a}
+.secret{background:#ffcc00;color:#111;border-radius:16px;padding:14px;margin:12px 0;font-weight:800}
+.timer{background:#000;color:#ffcc00;border-radius:14px;padding:12px;text-align:center;font-size:24px;font-weight:900}
+.coinsbar{display:flex;gap:10px;margin:12px 0}
+.coinsbar div{flex:1;background:#fff;color:#111;border-radius:14px;padding:12px;text-align:center}
+.coinsbar b{font-size:22px;display:block}
+.joueurs{font-size:16px;line-height:1.6}
+#chatBox{background:#f1f1f1;border-radius:14px;padding:10px;height:220px;overflow-y:auto;color:#111}
+#chatBox div{margin:5px 0}
+.row{display:flex;gap:8px}.row button{flex:1}
+.back{position:fixed;bottom:14px;left:14px;right:14px;z-index:20}
+</style></head><body>
+<div class="topbar">🏠 SECRET HOUSE • LA VOIX</div>
+<div id="page-entree" class="wrap">
+  <div class="hero">
+    <div style="font-size:64px">🏠👁️</div>
+    <h1>SECRET HOUSE<br><span style="color:#ffcc00">La Voix</span></h1>
+    <p>8 à 12 joueurs par Maison. Un secret chacun.<br>80 missions. Votes. Éliminations. 30 minutes.<br><b>La Voix voit tout.</b></p>
+    <span class="pill">✨ GRATUIT • COMMENCE EN 10 SECONDES</span>
+  </div>
+  <div class="card">
+    <h2>🟢 JOUEUR - Entre sans code</h2>
+    <div class="small">Mets ton pseudo, clique, tu es DIRECT dans la Maison. Pas besoin de descendre, la page change toute seule.</div>
+    <input id="pseudo" placeholder="Ton pseudo - ex : Paul">
+    <button class="green" onclick="entrerPublic()">🟢 ENTRER DANS LA MAISON PUBLIQUE</button>
+    <div class="small">Tu as un code privé d'un ami ?</div>
+    <input id="salle" placeholder="Code HOUSE-XXXX (facultatif)">
+    <button class="pink" onclick="joindreJoueur()">ENTRER AVEC UN CODE PRIVÉ</button>
+  </div>
+  <div class="card">
+    <h2>👑 PATRON - Toi seul</h2>
+    <div class="small">Tu observes, tu vois les gains, tu peux bannir et mettre pause.</div>
+    <input id="patron" placeholder="Ton code PATRON">
+    <button class="yellow" onclick="joindrePatron()">👑 ENTRER COMME PATRON</button>
+    <hr>
+    <div class="small">Pour créer une salle privée :</div>
+    <button class="yellow" onclick="creer()">+ CRÉER UNE SALLE PRIVÉE (Code Maître)</button>
+    <div id="codes" class="hidden">
+      <div style="margin-top:10px">Code pour les joueurs :</div><div id="codeSalle" style="font-size:26px;font-weight:900;text-align:center;background:#14002b;color:#ffcc00;padding:12px;border-radius:12px"></div>
+      <div>Code pour TOI, le Patron :</div><div id="codePatron" style="font-size:26px;font-weight:900;text-align:center;background:#14002b;color:#ffcc00;padding:12px;border-radius:12px"></div>
+      <button class="dark" onclick="copierCodes()">📋 COPIER LES 2 CODES</button>
+      <div class="small" id="copieOk"></div>
+    </div>
+  </div>
+  <p class="small" style="text-align:center;color:#fff;opacity:.7">En entrant, tu acceptes de jouer fair-play. La Voix a toujours raison.</p>
+</div>
+<div id="page-jeu" class="wrap hidden">
+  <div class="hero" style="padding:6px 0">
+    <div style="font-size:36px">🏠 Tu es DANS la Maison</div>
+    <div style="font-size:18px">Bienvenue <b id="bienvenuePseudo" style="color:#ffcc00">Joueur</b> 👋</div>
+  </div>
+  <div class="coinsbar">
+    <div><span>🪙 TES COINS</span><b id="mesCoins">100</b></div>
+    <div><span>⏰ TEMPS</span><b id="timer">30:00</b></div>
+    <div><span>👥 JOUEURS</span><b id="nbJoueurs">1</b></div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="background:#2a0055;color:#fff;padding:12px 16px;font-weight:900">🎙️ LA VOIX DIT :</div>
+    <div class="voix" id="voix">En attente de La Voix...</div>
+  </div>
+  <div id="secretBox" class="secret hidden">🤫 TON SECRET - Seul toi et La Voix le connaissez<br><span id="monSecret" style="font-size:20px"></span></div>
+  <div class="card">
+    <h2>🎯 TA MISSION</h2>
+    <div id="mission" style="font-size:18px;font-weight:700;line-height:1.4">Pas encore de mission. La partie commence à 8 joueurs.</div>
+    <div class="row"><button class="green" onclick="missionFaite()">✅ MISSION FAITE<br><span style="font-size:13px;font-weight:700">+20 coins</span></button><button onclick="missionRatee()" style="background:#ff4444;color:#fff">❌ PAS FAITE<br><span style="font-size:13px;font-weight:700">-20 coins</span></button></div>
+    <div class="small">La Voix voit tout.</div>
+    <div class="row"><button onclick="video()">🎬 +20 COINS - VIDÉO</button><button onclick="acheter()">💰 ACHETER COINS</button></div>
+  </div>
+  <div class="card">
+    <h2>👥 Habitants de la Maison</h2>
+    <div class="joueurs" id="joueurs">Aucun joueur</div>
+    <div class="small hidden" id="gainsLigne">Gains Patron : <span id="gains">0 € - 0 vidéos</span> <span style="opacity:.6">(seul le Patron voit le détail)</span></div>
+    <div id="patronBox" class="hidden"><hr><b>👑 CONTRÔLES PATRON :</b><div class="row"><button onclick="actionPatron('pause')">⏸ PAUSE</button><button onclick="actionPatron('reprendre')">▶ NOUVELLE MISSION</button></div><input id="bannirPseudo" placeholder="Pseudo à bannir"><button onclick="bannir()" style="background:#111;color:#fff">🚫 BANNIR CE JOUEUR</button></div>
+  </div>
+  <div class="card"><h2>🗳️ ÉLIMINATION - Vote</h2><div class="small">Choisis qui tu veux éliminer. Quand tout le monde a voté, La Voix élimine celui qui a le plus de votes.</div><input id="voteCible" placeholder="Pseudo à éliminer"><button onclick="voter()" style="background:#ff4444;color:#fff">VOTER POUR ÉLIMINER</button><div class="small" id="voteInfo"></div></div>
+  <div class="card"><h2>💬 CHAT - Parlez entre vous</h2><div id="chatBox"></div><div class="row"><input id="chatInput" placeholder="Écris ton message..." style="flex:3"><button onclick="envoyerChat()" style="flex:1">ENVOYER</button></div></div>
+  <div class="card"><h2>🎙️ AUDIO - Vous entendre</h2><div class="small">Active ton micro pour parler avec les autres.</div><button class="blue" id="btnMicro" onclick="toggleMicro()">🎙️ ACTIVER MON MICRO</button><div id="audios"></div></div>
+  <button class="dark" onclick="quitter()">⬅ QUITTER LA MAISON</button>
+</div>
+<script>
+const socket = io();
+let maSalle="HOUSE-PUBLIC", monPseudo="", monCodePatron="", microOn=false, localStream=null, peers={}, mesCoinsVal=100;
+function montrerJeu(){
+  document.getElementById('page-entree').classList.add('hidden');
+  document.getElementById('page-jeu').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('bienvenuePseudo').textContent=monPseudo||'Joueur';
+}
+function quitter(){
+  document.getElementById('page-jeu').classList.add('hidden');
+  document.getElementById('page-entree').classList.remove('hidden');
+  window.scrollTo({top:0});
+}
+function creer(){
+  const maitre = prompt('CODE MAITRE - Seul le vrai Patron :');
+  if(!maitre) return;
+  socket.emit('creer-salle', {maitre: maitre.trim()}, (r)=>{
+    if(r.error){ alert(r.error); return; }
+    if(!r || !r.codeSalle){ alert('Erreur, re-clique'); return; }
+    maSalle=r.codeSalle; monCodePatron=r.codePatron;
+    document.getElementById('codes').classList.remove('hidden');
+    document.getElementById('codeSalle').textContent=r.codeSalle;
+    document.getElementById('codePatron').textContent=r.codePatron;
+    document.getElementById('salle').value=r.codeSalle;
+    document.getElementById('patron').value=r.codePatron;
+  });
+}
+function copierCodes(){
+  const t='Salle: '+maSalle+' | Patron: '+monCodePatron;
+  navigator.clipboard.writeText(t).then(()=>{document.getElementById('copieOk').textContent='Copié !';});
+}
+function entrerPublic(){
+  monPseudo=document.getElementById('pseudo').value.trim();
+  if(!monPseudo) return alert('Mets ton pseudo d’abord');
+  maSalle='HOUSE-PUBLIC';
+  socket.emit('rejoindre-joueur',{pseudo:monPseudo,codeSalle:maSalle},(r)=>{
+    if(r.error){ if(r.nouvelleMaison){ alert('Cette partie a déjà commencé. On te met dans une NOUVELLE Maison. Re-clique.'); return; } return alert(r.error); }
+    maSalle=r.codeSalle||maSalle; montrerJeu();
+  });
+}
+function joindreJoueur(){
+  monPseudo=document.getElementById('pseudo').value.trim();
+  maSalle=document.getElementById('salle').value.trim().toUpperCase();
+  if(!monPseudo) return alert('Mets ton pseudo');
+  if(!maSalle) return alert('Mets le code HOUSE-XXXX ou utilise la Maison Publique');
+  socket.emit('rejoindre-joueur',{pseudo:monPseudo,codeSalle:maSalle},(r)=>{
+    if(r.error) return alert(r.error);
+    montrerJeu();
+  });
+}
+function joindrePatron(){
+  monCodePatron=document.getElementById('patron').value.trim().toUpperCase();
+  if(!monCodePatron) return alert('Mets ton code PATRON');
+  socket.emit('rejoindre-patron',{codePatron:monCodePatron},(r)=>{
+    if(r.error) return alert(r.error);
+    maSalle=r.codeSalle; monPseudo='PATRON'; montrerJeu();
+    document.getElementById('patronBox').classList.remove('hidden');
+    document.getElementById('gainsLigne').classList.remove('hidden');
+    if(r.joueurs) afficherJoueurs(r.joueurs);
+    if(r.gains) afficherGains(r.gains);
+  });
+}
+function afficherJoueurs(j){
+  document.getElementById('joueurs').innerHTML=j.map(x=>x.pseudo+' - '+x.coins+' coins').join('<br>')||'Aucun joueur';
+  document.getElementById('nbJoueurs').textContent=j.length;
+  const moi=j.find(x=>x.pseudo===monPseudo);
+  if(moi){ mesCoinsVal=moi.coins; document.getElementById('mesCoins').textContent=moi.coins; }
+}
+function afficherGains(g){ document.getElementById('gains').textContent=(g.euros||0).toFixed(2)+' € - '+(g.videos||0)+' vidéos'; }
+function video(){ socket.emit('video-regardee',{codeSalle:maSalle,pseudo:monPseudo}); alert('Vidéo vue ! +20 coins'); }
+function acheter(){ socket.emit('acheter-coins',{codeSalle:maSalle,pseudo:monPseudo,pack:'Pack 500',euros:4.99}); alert('Achat simulé : 4.99 €'); }
+function actionPatron(a){ socket.emit('patron-action',{codePatron:monCodePatron,action:a}); }
+function bannir(){ const p=document.getElementById('bannirPseudo').value.trim(); if(!p) return alert('Mets le pseudo'); socket.emit('patron-action',{codePatron:monCodePatron,action:'bannir',pseudo:p}); }
+function voter(){ const c=document.getElementById('voteCible').value.trim(); if(!c) return alert('Mets le pseudo à éliminer'); socket.emit('voter-elimination',{codeSalle:maSalle,votant:monPseudo,cible:c}); document.getElementById('voteInfo').textContent='Vote envoyé pour '+c+'. En attente des autres.'; }
+function missionFaite(){ socket.emit('mission-faite',{codeSalle:maSalle,pseudo:monPseudo}); }
+function missionRatee(){ socket.emit('mission-ratee',{codeSalle:maSalle,pseudo:monPseudo}); }
+function envoyerChat(){
+  const inp=document.getElementById('chatInput'); const texte=inp.value.trim(); if(!texte) return;
+  socket.emit('chat-message',{codeSalle:maSalle,pseudo:monPseudo||'PATRON',texte:texte}); inp.value='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const a=document.activeElement; if(a && a.id==='chatInput') envoyerChat(); }});
+socket.on('chat-message',d=>{ const box=document.getElementById('chatBox'); const div=document.createElement('div'); div.innerHTML='<b>'+d.pseudo+' :</b> '+d.texte; box.appendChild(div); box.scrollTop=box.scrollHeight; });
+let timerInterval=null;
+function lancerTimer(minutes){ let total=minutes*60; const el=document.getElementById('timer'); clearInterval(timerInterval); timerInterval=setInterval(()=>{ total--; if(total<=0){ clearInterval(timerInterval); el.textContent='00:00'; return; } const m=Math.floor(total/60); const sec=total%60; el.textContent=(m<10?'0'+m:m)+':'+(sec<10?'0'+sec:sec); },1000); }
+socket.on('partie-duree',d=>{ lancerTimer(d.duree||30); });
+socket.on('partie-terminee',d=>{ clearInterval(timerInterval); alert('Partie terminée ! Gagnant : '+d.gagnant+' avec '+d.coins+' coins !'); });
+socket.on('ton-secret',d=>{ document.getElementById('secretBox').classList.remove('hidden'); document.getElementById('monSecret').textContent=d.secret; });
+socket.on('joueurs-update',afficherJoueurs);
+socket.on('voix',d=>{document.getElementById('voix').textContent=d.texte;});
+socket.on('nouvelle-mission',m=>{document.getElementById('mission').textContent=m.titre+' - '+m.description;});
+socket.on('patron-gains',afficherGains);
+socket.on('joueur-elimine',d=>{ if(d.pseudo===monPseudo){ alert('La Voix t’a ÉLIMINÉ.'); } });
+socket.on('patron-mute',d=>{ if(d.pseudo===monPseudo){ couperMicro(); alert('Le Patron t’a coupé le micro.'); }});
+async function toggleMicro(){
+  if(!microOn){ try{ localStream = await navigator.mediaDevices.getUserMedia({audio:true}); microOn=true; document.getElementById('btnMicro').textContent='🔇 COUPER MON MICRO'; socket.emit('voice-signal',{signal:{type:'hello'}}); }catch(e){ alert('Autorise le micro dans ton navigateur.'); } } else { couperMicro(); }
+}
+function couperMicro(){ microOn=false; document.getElementById('btnMicro').textContent='🎙️ ACTIVER MON MICRO'; if(localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream=null; } for(const k in peers){ try{peers[k].close();}catch(e){} delete peers[k]; } document.getElementById('audios').innerHTML=''; }
+async function creerPeer(id, initiateur){
+  if(peers[id]) return peers[id];
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}); peers[id]=pc;
+  if(localStream) localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  pc.onicecandidate=e=>{ if(e.candidate) socket.emit('voice-signal',{signal:{type:'candidate',candidate:e.candidate,to:id}}); };
+  pc.ontrack=e=>{ let aud=document.getElementById('audio-'+id); if(!aud){ aud=document.createElement('audio'); aud.id='audio-'+id; aud.autoplay=true; aud.controls=true; document.getElementById('audios').appendChild(aud); } aud.srcObject=e.streams[0]; };
+  if(initiateur){ const offer=await pc.createOffer(); await pc.setLocalDescription(offer); socket.emit('voice-signal',{signal:{type:'offer',offer:offer,to:id}}); }
+  return pc;
+}
+socket.on('voice-signal', async d=>{
+  if(!microOn || !localStream) return; const from=d.from; if(!from || from===socket.id) return;
+  if(d.signal.type==='hello'){ await creerPeer(from,true); }
+  if(d.signal.type==='offer' && d.signal.to===socket.id){ const pc=await creerPeer(from,false); await pc.setRemoteDescription(new RTCSessionDescription(d.signal.offer)); const ans=await pc.createAnswer(); await pc.setLocalDescription(ans); socket.emit('voice-signal',{signal:{type:'answer',answer:ans,to:from}}); }
+  if(d.signal.type==='answer' && d.signal.to===socket.id){ const pc=peers[from]; if(pc) await pc.setRemoteDescription(new RTCSessionDescription(d.signal.answer)); }
+  if(d.signal.type==='candidate' && d.signal.to===socket.id){ const pc=peers[from]; if(pc && d.signal.candidate) try{await pc.addIceCandidate(new RTCIceCandidate(d.signal.candidate));}catch(e){} }
+});
+</script></body></html>
