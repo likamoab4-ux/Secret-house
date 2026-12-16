@@ -171,6 +171,12 @@ function afficherJoueurs(j){
   if(moi){ mesCoinsVal=moi.coins; document.getElementById('mesCoins').textContent=moi.coins; }
 }
 function afficherGains(g){ document.getElementById('gains').textContent=(g.euros||0).toFixed(2)+' € - '+(g.videos||0)+' vidéos'; }
+function partagerCode(){
+if(!maSalle){alert('Crée d’abord une salle pour avoir un code à partager !');return;}
+let texte='Rejoins-moi dans Secret House ! Mon code de salle est : '+maSalle+' Entre ce code dans Rejoindre une salle pour jouer avec moi !';
+if(navigator.share){navigator.share({title:'Secret House',text:texte,url:window.location.href});}
+else{navigator.clipboard.writeText(texte);alert('Code copié ! Envoie-le à tes amis : '+maSalle);}
+}
 function video(){
 let t=30;
 let box=document.createElement('div');
